@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 174 62% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 18% 95%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 210 14% 93%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 174 40% 92%;
+    --accent-foreground: 174 62% 22%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 174 62% 32%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 14%;
+    --success: 142 71% 35%;
+    --success-foreground: 0 0% 100%;
+
+    --risk-red: 0 72% 51%;
+    --risk-amber: 38 92% 50%;
+    --risk-green: 142 71% 35%;
+
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 210 14% 83%;
+    --sidebar-primary: 174 62% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 18% 16%;
+    --sidebar-accent-foreground: 210 14% 93%;
+    --sidebar-border: 220 16% 18%;
+    --sidebar-ring: 174 62% 50%;
+    --sidebar-muted: 220 10% 40%;
+
+    --topbar-height: 3.5rem;
+  }
+
+  .dark {
+    --background: 220 20% 7%;
+    --foreground: 210 14% 93%;
+    --card: 220 20% 10%;
+    --card-foreground: 210 14% 93%;
+    --popover: 220 20% 10%;
+    --popover-foreground: 210 14% 93%;
+    --primary: 174 62% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 18% 16%;
+    --secondary-foreground: 210 14% 93%;
+    --muted: 220 16% 18%;
+    --muted-foreground: 210 10% 55%;
+    --accent: 174 30% 18%;
+    --accent-foreground: 174 50% 70%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 16% 18%;
+    --input: 220 16% 18%;
+    --ring: 174 62% 45%;
+    --sidebar-background: 220 22% 6%;
+    --sidebar-foreground: 210 14% 80%;
+    --sidebar-primary: 174 62% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 18% 12%;
+    --sidebar-accent-foreground: 210 14% 90%;
+    --sidebar-border: 220 16% 14%;
+    --sidebar-ring: 174 62% 50%;
+    --sidebar-muted: 220 10% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Risk badges */
+  .risk-badge-red {
+    @apply bg-destructive/10 text-destructive font-medium px-2.5 py-0.5 rounded-full text-xs;
+  }
+  .risk-badge-amber {
+    background-color: hsl(var(--warning) / 0.12);
+    color: hsl(var(--warning-foreground));
+    @apply font-medium px-2.5 py-0.5 rounded-full text-xs;
+  }
+  .risk-badge-green {
+    background-color: hsl(var(--success) / 0.12);
+    color: hsl(var(--success));
+    @apply font-medium px-2.5 py-0.5 rounded-full text-xs;
+  }
+
+  /* Stat card — upgraded with subtle hover and better elevation */
+  .stat-card {
+    @apply bg-card rounded-xl border p-6 shadow-sm transition-all duration-200;
+  }
+  .stat-card:hover {
+    box-shadow: 0 4px 16px -4px hsl(var(--foreground) / 0.06);
+  }
+
+  /* Page headers */
+  .page-header {
+    @apply text-2xl font-bold tracking-tight text-foreground;
+  }
+  .page-subheader {
+    @apply text-sm text-muted-foreground mt-1;
+  }
+
+  /* Section heading for landing/public pages */
+  .section-heading {
+    @apply text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground;
+  }
+  .section-subtext {
+    @apply text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mt-4;
+  }
+
+  /* Data tables — premium styling */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table thead tr {
+    @apply border-b bg-muted/40;
+  }
+  .data-table th {
+    @apply text-left px-5 py-3.5 font-semibold text-xs uppercase tracking-wider text-muted-foreground;
+  }
+  .data-table th[class~="text-right"] {
+    text-align: right;
+  }
+  .data-table tbody tr {
+    @apply border-b last:border-0 transition-colors;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-muted/30;
+  }
+  .data-table tbody tr:nth-child(even) {
+    @apply bg-muted/15;
+  }
+  .data-table td {
+    @apply px-5 py-3.5;
+  }
+
+  /* Card section header */
+  .card-section-header {
+    @apply px-6 py-4 border-b;
+  }
+  .card-section-title {
+    @apply text-sm font-semibold text-card-foreground uppercase tracking-wide;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .animate-fade-up-delay-1 {
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+  .animate-fade-up-delay-2 {
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+  .animate-fade-up-delay-3 {
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
