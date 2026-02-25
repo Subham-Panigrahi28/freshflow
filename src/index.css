@@ -120,7 +120,7 @@
 
   /* Stat card — upgraded with subtle hover and better elevation */
   .stat-card {
-    @apply bg-card rounded-xl border p-6 shadow-sm transition-all duration-200;
+    @apply bg-card rounded-xl border p-6 shadow-sm transition-all duration-200 relative;
   }
   .stat-card:hover {
     box-shadow: 0 4px 16px -4px hsl(var(--foreground) / 0.06);

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 import { Transfer, Action, initialTransfers, initialActions } from "@/data/mockData";
+import { toast } from "@/hooks/use-toast";
 
 interface AppDataContextType {
   transfers: Transfer[];
@@ -22,14 +23,32 @@ export const AppDataProvider = ({ children }: { children: ReactNode }) => {
   const [transfers, setTransfers] = useState<Transfer[]>(initialTransfers);
   const [actions, setActions] = useState<Action[]>(initialActions);
 
-  const approveTransfer = (id: string) =>
-    setTransfers((prev) => prev.map((t) => (t.id === id ? { ...t, status: "approved" as const } : t)));
+  const approveTransfer = (id: string) => {
+    const t = transfers.find((tr) => tr.id === id);
+    setTransfers((prev) => prev.map((tr) => (tr.id === id ? { ...tr, status: "approved" as const } : tr)));
+    if (t) {
+      toast({
+        title: "Transfer Approved",
+        description: `${t.product} — estimated ₹${t.estimatedSavings.toLocaleString("en-IN")} loss avoided.`,
+      });
+    }
+  };
 
-  const ignoreTransfer = (id: string) =>
-    setTransfers((prev) => prev.map((t) => (t.id === id ? { ...t, status: "ignored" as const } : t)));
+  const ignoreTransfer = (id: string) => {
+    setTransfers((prev) => prev.map((tr) => (tr.id === id ? { ...tr, status: "ignored" as const } : tr)));
+    toast({ title: "Transfer Ignored", description: "You can revisit this recommendation later." });
+  };
 
-  const completeAction = (id: string) =>
-    setActions((prev) => prev.map((a) => (a.id === id ? { ...a, status: "done" as const } : a)));
+  const completeAction = (id: string) => {
+    const a = actions.find((ac) => ac.id === id);
+    setActions((prev) => prev.map((ac) => (ac.id === id ? { ...ac, status: "done" as const } : ac)));
+    if (a) {
+      toast({
+        title: "Action Completed",
+        description: `${a.product} at ${a.store} — marked as done.`,
+      });
+    }
+  };
 
   const approvedSavings = transfers
     .filter((t) => t.status === "approved")
